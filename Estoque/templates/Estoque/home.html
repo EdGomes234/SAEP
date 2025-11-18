@@ -1,0 +1,18 @@
+<!-- templates/estoque/home.html -->
+{% extends "base.html" %}
+{% block content %}
+  <h1>Bem-vindo, {{ request.user.get_full_name|default:request.user.username }}</h1>
+
+  <p>Total de produtos: {{ total_produtos }}</p>
+
+  <h3>Alertas de estoque</h3>
+  {% if alertas %}
+    <ul>
+      {% for p in alertas %}
+        <li>{{ p.nome }} — {{ p.quantidade }} (mín: {{ p.estoque_minimo }})</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Sem alertas.</p>
+  {% endif %}
+{% endblock %}

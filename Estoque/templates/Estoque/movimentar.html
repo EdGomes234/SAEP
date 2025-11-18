@@ -1,0 +1,27 @@
+<h2>Movimentar Estoque</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Produto:</label>
+    <select name="produto">
+        {% for p in produtos %}
+            <option value="{{ p.id }}">{{ p.nome }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Tipo:</label>
+    <select name="tipo">
+        <option value="E">Entrada</option>
+        <option value="S">Saída</option>
+    </select>
+
+    <label>Quantidade:</label>
+    <input type="number" name="quantidade">
+
+    <button type="submit">Registrar</button>
+</form>
+
+{% for msg in messages %}
+<p style="color:red;">{{ msg }}</p>
+{% endfor %}

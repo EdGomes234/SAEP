@@ -1,0 +1,20 @@
+<!-- templates/estoque/historico.html -->
+{% extends "base.html" %}
+{% block content %}
+  <h2>Histórico de Movimentações</h2>
+  <table border="1" cellpadding="6">
+    <tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Usuário</th><th>Obs</th></tr>
+    {% for m in movimentos %}
+      <tr>
+        <td>{{ m.data }}</td>
+        <td>{{ m.produto.nome }}</td>
+        <td>{{ m.get_tipo_display }}</td>
+        <td>{{ m.quantidade }}</td>
+        <td>{{ m.usuario.username }}</td>
+        <td>{{ m.observacao }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6">Nenhuma movimentação registrada.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

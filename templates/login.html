@@ -1,0 +1,12 @@
+<form method="POST">
+    {% csrf_token %}
+    <h2>Login</h2>
+
+    {{ form.as_p }}
+
+    {% if form.errors %}
+        <p style="color:red;">Usuário ou senha incorretos</p>
+    {% endif %}
+
+    <button type="submit">Entrar</button>
+</form>
